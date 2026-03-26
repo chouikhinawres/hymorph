@@ -1,43 +1,45 @@
 import streamlit as st
 import ollama
-from utils import retrieve_relevant_context
+from utils import retrieve_hybrid
 
-st.set_page_config(page_title="Dream Interpreter Pro", page_icon="🔮")
-st.title("🔮 Interpréteur de Rêves Professionnel")
+st.set_page_config(page_title="Dream AI", layout="centered")
 
-dream_input = st.text_area("Décrivez votre rêve avec précision :", height=150)
+st.title("🔮 AI Dream Interpreter")
 
-if st.button("Analyser"):
+dream_input = st.text_area("Describe your dream:", height=150)
+
+if st.button("Analyze"):
     if not dream_input.strip():
-        st.error("Le récit est vide.")
+        st.error("Please enter a dream.")
     else:
-        with st.spinner("Recherche de symboles dans la base de données..."):
-            # RÉCUPÉRATION (Retrieval)
-            context = retrieve_relevant_context(dream_input)
+        with st.spinner("Analyzing..."):
 
-            # CONSTRUCTION DU PROMPT (Augmentation)
-            prompt = f"""Tu es un expert en psychologie analytique et interprétation de rêves.
-            Utilise UNIQUEMENT les références fournies ci-dessous pour interpréter le rêve de l'utilisateur.
-            Si la réponse n'est pas dans le contexte, utilise tes connaissances générales en précisant que c'est une analyse libre.
+            # 🔥 RAG
+            context = retrieve_hybrid(dream_input)
 
-            CONTEXTE RÉFÉRENTIEL :
-            {context}
+            prompt = f"""
+You are a professional dream interpreter.
 
-            RÊVE À ANALYSER :
-            {dream_input}
+Use the context if relevant.
+If not, use your own reasoning.
 
-            RÉPONSE (en respectant la langue du rêve) :"""
+Context:
+{context}
 
-        with st.chat_message("assistant"):
-            response_placeholder = st.empty()
-            full_response = ""
+Dream:
+{dream_input}
 
-            # GÉNÉRATION (Generation)
+Give a short, clear symbolic interpretation.
+"""
+
             try:
-                # Utilisation du streaming pour une expérience plus fluide
-                for chunk in ollama.chat(model="mistral", messages=[{"role": "user", "content": prompt}], stream=True):
-                    full_response += chunk['message']['content']
-                    response_placeholder.markdown(full_response + "▌")
-                response_placeholder.markdown(full_response)
+                response = ollama.chat(
+                    model="mistral",
+                    messages=[{"role": "user", "content": prompt}]
+                )
+
+                st.subheader("Interpretation")
+                st.write(response["message"]["content"])
+
             except Exception as e:
-                st.error(f"Erreur de connexion à Ollama : {e}")
+                st.error(f"Error: {e}")
