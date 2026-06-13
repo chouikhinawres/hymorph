@@ -1,35 +1,51 @@
 # Hymorph-LLM-Dream-Analysis
 
 ## Description
-Hymorph est une application d’IA générative pour l’interprétation automatique des rêves. Le projet combine **Streamlit**, un **Large Language Model (LLM) via Ollama**,
-et une approche **RAG (Retrieval-Augmented Generation)** pour analyser le texte des rêves.  
-Il comprend deux interfaces principales :  
-1. **Interface Admin / Livre** : permet de déposer et gérer les documents que le modèle utilisera pour apprendre et enrichir ses interprétations.  
-2. **Interface Utilisateur** : permet à l’utilisateur de saisir la description de son rêve et de recevoir une interprétation générée par le modèle, enrichie par le contenu des livres déposés.  
+Hymorph is a generative AI application for automatic dream interpretation. It combines **Streamlit**, a **Large Language Model (LLM) via Ollama**, and a **RAG (Retrieval-Augmented Generation)** approach to analyse dream text.
+
+The application includes two main interfaces:
+1. **Admin / Book Interface** — upload and manage documents used to enrich the model's interpretations.
+2. **User Interface** — enter a dream description  and receive an AI-generated interpretation, enriched by the uploaded documents.
 
 ## Architecture
-Flux global du projet :
+Admin (upload book) → RAG → LLM → Streamlit → Output
 
-Admin (upload livre) -> RAG -> LLM -> Streamlit -> Output pour User
-User (saisie du rêve) -> Streamlit -> LLM (avec RAG) -> Output
+User  (dream input) → Streamlit → LLM (+ RAG) → Output
+- **User** — enters dream description in Streamlit
+- **Admin** — uploads books to enrich the model
+- **Streamlit** — web interface handling input/output
+- **Ollama** — API communicating with the LLM
+- **LLM** — generative model analysing text and producing interpretations
+- **Output** — interpretation returned to the user
 
-- **User** : saisie de la description du rêve dans l’interface Streamlit
-- **Admin** : dépôt du livre pour enrichir le modèle  
-- **Streamlit** : application web qui reçoit et envoie les données  
-- **Ollama** : API qui interagit avec le LLM  
-- **LLM** : modèle génératif qui analyse le texte et produit une interprétation  
-- **Output** : retour de l’interprétation dans l’interface utilisateur  
+## Tech Stack
+- Python
+- Streamlit
+- Ollama (LLM API)
+- RAG (Retrieval-Augmented Generation)
+- NLP pipeline
 
 ## Installation
-1. Cloner le dépôt :
-git clone https://github.com/ton-compte/Hymorph-LLM-Dream-Analysis.git ``
 
-1.Installer les dépendances :
-pip install -r requirements.txt
+1. Clone the repository:
+   git clone https://github.com/chouikhinawres/Hymorph-LLM-Dream-Analysis.git
 
-2.Lancer l’application Streamlit :
-admin : streamlit run app/main.py
-user  : streamlit run app/dream_app.py
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Run the application:
+   Admin interface:
+   streamlit run app/main.py
+
+   User interface:
+   streamlit run app/dream_app.py
+
+## Author
+Nawres Mechergui — Data Scientist & Full-Stack Developer
+nawresmechergui019@gmail.com
+github.com/chouikhinawres
+
+
 
 
 
